@@ -50,6 +50,13 @@ body{background:#080909;color:#f5f5f1}
 .hero:before{background:linear-gradient(90deg,rgba(3,7,6,.96) 0%,rgba(3,7,6,.78) 28%,rgba(3,7,6,.25) 54%,transparent 76%)}
 .hero:after{display:none}
 .hero-video-shade{background:linear-gradient(90deg,rgba(3,7,6,.9) 0%,rgba(3,7,6,.55) 30%,rgba(3,7,6,.08) 62%,transparent 78%)}
+.hero{max-width:1240px;margin:0 auto;min-height:540px;border:1px solid rgba(255,255,255,.14);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.08);padding:150px 7% 74px}
+.hero-copy-wrap{padding:8px 0 4px;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero-actions a{box-shadow:0 8px 18px rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.16)}
+.shelf-row .channel-card{border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 10px 24px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.06);outline:1px solid rgba(0,0,0,.35);outline-offset:-4px}
+.shelf-row .channel-card:hover{border-color:rgba(139,224,174,.58)!important;box-shadow:0 18px 38px rgba(0,0,0,.62),0 0 0 1px rgba(139,224,174,.14)}
+.channel-art{border-bottom:1px solid rgba(255,255,255,.1)}
+@media(max-width:700px){.hero{margin:0;min-height:500px;border-radius:14px;padding:120px 26px 54px}.shelf-row .channel-card{outline-offset:-3px}}
 .channel-card.preview-failed .preview-video{display:none}
 .channel-card.preview-failed .preview-shade{display:none}
 .channel-card.preview-failed .preview-label{background:#33251c;color:#e4b87f}
