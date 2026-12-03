@@ -1,22 +1,31 @@
-// Attach HLS.js to card previews so .m3u8 streams can autoplay in Chrome/Edge as well as Safari.
+// Start only verified previews that approach the viewport.
+function cardMarkup(c){
+  const initials=c.name.split(' ').map(x=>x[0]).join('').slice(0,3);
+  const hasPreview=Boolean(c.preview&&c.url);
+  const art=hasPreview?`<video class="preview-video" muted playsinline loop preload="none" data-stream="${esc(c.url)}"></video><div class="preview-shade"></div><span class="preview-label">LIVE PREVIEW</span>`:`<div class="card-placeholder"><span>${esc(initials)}</span><small>SELECT TO WATCH</small></div>`;
+  return `<article class="channel-card" style="--accent:${esc(c.color)}" data-channel="${c.id}"><div class="channel-art">${art}<button class="favorite ${c.favorite?'selected':''}" data-favorite="${c.id}" aria-label="Favorite ${esc(c.name)}">${c.favorite?'★':'☆'}</button><div class="card-play">▶</div></div><div class="channel-body"><div class="card-meta"><span class="live-label">● LIVE</span><span>${esc(c.category)}</span></div><h3>${esc(c.name)}</h3><p>${esc(c.description)}</p></div></article>`;
+}
 function setupPreviews(){
   document.querySelectorAll('.preview-video').forEach(video=>{
-    const card=video.closest('.channel-card');
-    let hls=null;
-    const start=()=>video.play().catch(()=>{});
-    const stop=()=>{video.pause();video.currentTime=0};
-    if(video.src.includes('.m3u8')&&window.Hls&&Hls.isSupported()){
-      hls=new Hls({enableWorker:true,maxBufferLength:8});
-      hls.loadSource(video.src);
-      hls.attachMedia(video);
-    }else if(video.src.includes('.m3u8')&&video.canPlayType('application/vnd.apple.mpegurl')){
-      video.src=video.getAttribute('src');
-    }
+    const card=video.closest('.channel-card'),url=video.dataset.stream;
+    let hls=null,started=false,failed=false;
+    const markFailed=()=>{failed=true;card.classList.add('preview-failed')};
+    const stop=()=>{video.pause();if(hls){hls.destroy();hls=null}started=false;video.removeAttribute('src')};
+    const start=()=>{
+      if(started||failed)return;
+      started=true;
+      if(url.includes('.m3u8')&&window.Hls&&Hls.isSupported()){
+        hls=new Hls({enableWorker:true,maxBufferLength:4,backBufferLength:0,liveSyncDurationCount:2});
+        hls.on(Hls.Events.ERROR,(_,data)=>{if(data?.fatal)markFailed()});
+        hls.loadSource(url);hls.attachMedia(video);
+      }else{video.src=url}
+      video.play().catch(()=>{});
+    };
     card.addEventListener('mouseenter',start);card.addEventListener('mouseleave',stop);
-    video.addEventListener('error',()=>card.querySelector('.channel-art').classList.add('preview-failed'));
+    video.addEventListener('error',markFailed);
     if('IntersectionObserver'in window){
-      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>entry.isIntersecting?start():stop()),{threshold:.5});
-      observer.observe(video);
+      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>entry.isIntersecting?start():stop()),{threshold:.35});
+      observer.observe(card);
     }
   });
 }
