@@ -8,6 +8,6 @@
   const failed=()=>{clearInterval(timer);loader?.classList.add('is-failed');if(message)message.textContent='Live previews are ready when you are.'};
   video.addEventListener('playing',ready,{once:true});video.addEventListener('error',failed,{once:true});
   const url=video.dataset.stream;
-  if(window.Hls&&Hls.isSupported()){const hls=new Hls({enableWorker:true,maxBufferLength:6,backBufferLength:0,liveSyncDurationCount:2});hls.on(Hls.Events.ERROR,(_,data)=>{if(data?.fatal)failed()});hls.loadSource(url);hls.attachMedia(video)}else{video.src=url}
+  if(window.Hls&&Hls.isSupported()){const hls=new Hls({enableWorker:true,startLevel:-1,capLevelToPlayerSize:true,maxBufferLength:6,backBufferLength:0,liveSyncDurationCount:2,abrEwmaFastLive:3,abrEwmaSlowLive:9,abrBandWidthFactor:.8,abrBandWidthUpFactor:.7});hls.on(Hls.Events.ERROR,(_,data)=>{if(data?.fatal)failed()});hls.loadSource(url);hls.attachMedia(video)}else{video.src=url}
   video.play().catch(()=>{});
 })();

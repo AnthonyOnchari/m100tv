@@ -16,7 +16,7 @@ function setupPreviews(){
       if(started||failed)return;
       started=true;
       if(!initialized&&url.includes('.m3u8')&&window.Hls&&Hls.isSupported()){
-        hls=new Hls({enableWorker:true,maxBufferLength:4,backBufferLength:0,liveSyncDurationCount:2});
+        hls=new Hls({enableWorker:true,startLevel:-1,capLevelToPlayerSize:true,maxBufferLength:4,backBufferLength:0,liveSyncDurationCount:2,abrEwmaFastLive:3,abrEwmaSlowLive:9,abrBandWidthFactor:.8,abrBandWidthUpFactor:.7});
         hls.on(Hls.Events.ERROR,(_,data)=>{if(data?.fatal)markFailed()});
         hls.on(Hls.Events.MANIFEST_PARSED,markReady);
         hls.loadSource(url);hls.attachMedia(video);

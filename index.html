@@ -63,8 +63,11 @@ body{background:#080909;color:#f6f6f2}.main-content{max-width:none;margin:0;padd
 
   <div class="modal-backdrop hidden" id="adminModal"><div class="admin-modal"><button class="modal-close" data-close="adminModal">×</button><div class="admin-heading"><div><p class="eyebrow">CONTENT CONTROL</p><h2>Admin panel</h2></div><button class="primary-button" id="addChannelButton">＋ Add channel</button></div><p class="admin-note">Changes are saved in this browser. Connect a database and authentication before using this in production.</p><div class="admin-list" id="adminList"></div></div></div>
 
+
+
+  
   <div class="modal-backdrop hidden" id="channelEditor"><div class="editor-modal"><button class="modal-close" data-close="channelEditor">×</button><p class="eyebrow">CHANNEL SETUP</p><h2 id="editorTitle">Add a channel</h2><form id="channelForm"><input type="hidden" id="channelId"><label>Channel name<input required id="channelName" placeholder="e.g. World News" /></label><label>Stream URL<input required type="url" id="channelUrl" placeholder="https://example.com/live.m3u8" /></label><div class="form-row"><label>Category<select id="channelCategory"><option>News</option><option>Sports</option><option>Entertainment</option><option>Kids</option><option>Music</option></select></label><label>Accent color<input id="channelColor" type="color" value="#c9f45b" /></label></div><label>Short description<textarea id="channelDescription" rows="3" placeholder="A brief description for viewers"></textarea></label><div class="form-actions"><button type="button" class="secondary-button" data-close="channelEditor">Cancel</button><button class="primary-button" type="submit">Save channel</button></div></form></div></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script><script src="channel-import.js"></script><script src="verified-channels.js"></script><script src="global-channels.js"></script><script src="app-v2.js"></script><script src="card-ui.js"></script><script src="preview-hls.js"></script><script src="netflix-ui.js"></script><script src="hero-player.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script><script src="channel-import.js"></script><script src="verified-channels.js"></script><script src="global-channels.js"></script><script src="app-v2.js"></script><script src="card-ui.js"></script><script src="preview-hls.js"></script><script src="netflix-ui.js"></script><script src="hero-player.js"></script><script src="player-fix.js"></script>
 </body>
 </html>
