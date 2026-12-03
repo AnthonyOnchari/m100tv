@@ -10,7 +10,7 @@ function setupPreviews(){
     const card=video.closest('.channel-card'),url=video.dataset.stream;
     let hls=null,started=false,initialized=false,failed=false;
     const markReady=()=>{card.classList.add('preview-ready');card.classList.remove('preview-loading')};
-    const markFailed=()=>{failed=true;card.classList.add('preview-failed');card.classList.remove('preview-loading')};
+    const markFailed=()=>{failed=true;card.classList.add('preview-failed');card.classList.remove('preview-loading');removeBrokenChannel(card.dataset.channel)};
     const stop=()=>{video.pause();started=false};
     const start=()=>{
       if(started||failed)return;
@@ -31,4 +31,18 @@ function setupPreviews(){
       observer.observe(card);
     }
   });
+}
+let brokenChannelTimer=null;
+function removeBrokenChannel(id){
+  window.brokenChannelIds=window.brokenChannelIds||new Set();
+  window.brokenChannelIds.add(id);
+  clearTimeout(brokenChannelTimer);
+  brokenChannelTimer=setTimeout(()=>{
+    if(!window.brokenChannelIds.size)return;
+    const broken=window.brokenChannelIds;
+    channels=channels.filter(channel=>!broken.has(channel.id));
+    save();
+    window.brokenChannelIds=new Set();
+    if(typeof renderTabs==='function'&&typeof renderChannels==='function'){renderTabs();renderChannels()}
+  },500);
 }
