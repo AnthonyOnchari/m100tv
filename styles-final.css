@@ -50,6 +50,8 @@ body{background:#080909;color:#f5f5f1}
 .hero:before{background:linear-gradient(90deg,rgba(3,7,6,.96) 0%,rgba(3,7,6,.78) 28%,rgba(3,7,6,.25) 54%,transparent 76%)}
 .hero:after{display:none}
 .hero-video-shade{background:linear-gradient(90deg,rgba(3,7,6,.9) 0%,rgba(3,7,6,.55) 30%,rgba(3,7,6,.08) 62%,transparent 78%)}
+.hero{background:#0a1713!important}
+.hero:before{background:linear-gradient(90deg,rgba(3,7,6,.96) 0%,rgba(3,7,6,.78) 30%,rgba(3,7,6,.22) 60%,transparent 82%)!important;box-shadow:none!important;filter:none!important}
 .hero{max-width:1240px;margin:0 auto;min-height:540px;border:1px solid rgba(255,255,255,.14);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.08);padding:150px 7% 74px}
 .hero-copy-wrap{padding:8px 0 4px;text-shadow:0 2px 18px rgba(0,0,0,.45)}
 .hero-actions a{box-shadow:0 8px 18px rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.16)}
