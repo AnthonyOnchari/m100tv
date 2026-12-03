@@ -40,7 +40,8 @@ body{background:#080909;color:#f6f6f2}.main-content{max-width:none;margin:0;padd
       </header>
 
       <section class="hero" id="channels">
-        <div><p class="eyebrow">M100TV ORIGINAL / LIVE TELEVISION</p><h1>KENYA<br><em>ON AIR</em></h1><p class="hero-copy">The channels you love, streaming live from one place.</p><div class="hero-actions"><a class="hero-primary" href="#channels">▶ <span>Watch live</span></a><a class="hero-secondary" href="#channels">ⓘ <span>More info</span></a></div></div>
+        <video class="hero-video" id="heroVideo" muted autoplay playsinline loop preload="metadata" data-stream="https://live-onesignal.royalmedia.co.ke/live/T-MxRsFebq6zx7k2QFMbLw.m3u8" aria-hidden="true"></video><div class="hero-video-shade"></div><div class="hero-loader" id="heroLoader"><span></span><strong>Preparing your live guide</strong><small id="heroLoaderText">Finding the best picture for you…</small></div>
+        <div><p class="eyebrow">M100TV ORIGINAL / LIVE TELEVISION</p><h1>M100<br><em>TV</em></h1><p class="hero-copy">The channels you love, streaming live from one place.</p><div class="hero-actions"><a class="hero-primary" href="#channels">▶ <span>Watch live</span></a><a class="hero-secondary" href="#channels">ⓘ <span>More info</span></a></div></div>
         <div class="hero-feature"><span class="feature-kicker">ON AIR NOW</span><div class="feature-logo">M</div><strong>Kenyan television</strong><small>Curated for you</small><span class="feature-signal">● LIVE</span></div>
       </section>
 
@@ -56,6 +57,6 @@ body{background:#080909;color:#f6f6f2}.main-content{max-width:none;margin:0;padd
 
   <div class="modal-backdrop hidden" id="channelEditor"><div class="editor-modal"><button class="modal-close" data-close="channelEditor">×</button><p class="eyebrow">CHANNEL SETUP</p><h2 id="editorTitle">Add a channel</h2><form id="channelForm"><input type="hidden" id="channelId"><label>Channel name<input required id="channelName" placeholder="e.g. World News" /></label><label>Stream URL<input required type="url" id="channelUrl" placeholder="https://example.com/live.m3u8" /></label><div class="form-row"><label>Category<select id="channelCategory"><option>News</option><option>Sports</option><option>Entertainment</option><option>Kids</option><option>Music</option></select></label><label>Accent color<input id="channelColor" type="color" value="#c9f45b" /></label></div><label>Short description<textarea id="channelDescription" rows="3" placeholder="A brief description for viewers"></textarea></label><div class="form-actions"><button type="button" class="secondary-button" data-close="channelEditor">Cancel</button><button class="primary-button" type="submit">Save channel</button></div></form></div></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script><script src="channel-import.js"></script><script src="verified-channels.js"></script><script src="global-channels.js"></script><script src="app-v2.js"></script><script src="card-ui.js"></script><script src="preview-hls.js"></script><script src="netflix-ui.js"></script><script src="preview-controller.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script><script src="channel-import.js"></script><script src="verified-channels.js"></script><script src="global-channels.js"></script><script src="app-v2.js"></script><script src="card-ui.js"></script><script src="preview-hls.js"></script><script src="netflix-ui.js"></script><script src="hero-player.js"></script>
 </body>
 </html>
