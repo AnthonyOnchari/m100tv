@@ -1,0 +1,4 @@
+function cardMarkup(c){
+  const initials=c.name.split(' ').map(x=>x[0]).join('').slice(0,3);
+  return `<article class="channel-card" style="--accent:${esc(c.color)}" data-channel="${c.id}"><div class="channel-art">${c.url?`<video class="preview-video" muted playsinline loop preload="none" data-stream="${esc(c.url)}"></video><div class="preview-shade"></div><span class="preview-label">LIVE</span>`:`<div class="card-placeholder"><span>${esc(initials)}</span></div>`}<button class="favorite ${c.favorite?'selected':''}" data-favorite="${c.id}" aria-label="Favorite ${esc(c.name)}">${c.favorite?'★':'☆'}</button><div class="card-play">▶</div></div><div class="channel-body"><div class="card-meta"><span class="live-label">● LIVE</span><span>${esc(c.category)}</span></div><h3>${esc(c.name)}</h3><p>${esc(c.description)}</p></div></article>`;
+}

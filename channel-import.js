@@ -12,7 +12,7 @@ localStorage.setItem('streamlineChannels',JSON.stringify(storedChannels));
 
 // Expand the catalog with Kenya-listed channels from the public iptv-org API.
 // Only entries with a published stream URL are added to the viewer catalog.
-Promise.all([
+if(!localStorage.getItem('kenyaApiImported')) Promise.all([
   fetch('https://iptv-org.github.io/api/channels.json').then(response=>response.json()),
   fetch('https://iptv-org.github.io/api/streams.json').then(response=>response.json())
 ]).then(([channelData,streamData])=>{
@@ -24,7 +24,7 @@ Promise.all([
   }).filter(Boolean);
   let changed=false;
   imported.forEach(channel=>{if(!storedChannels.some(existing=>existing.id===channel.id)){storedChannels.push(channel);changed=true}});
-  if(changed){localStorage.setItem('streamlineChannels',JSON.stringify(storedChannels));if(typeof renderTabs==='function'){renderTabs();renderChannels()}}
+  if(changed){localStorage.setItem('streamlineChannels',JSON.stringify(storedChannels));if(typeof renderTabs==='function'){renderTabs();renderChannels()}}localStorage.setItem('kenyaApiImported','true');
 }).catch(()=>{/* The hand-picked catalog remains available if the API is offline. */});
 
 // Static fallback for local file previews where browser CORS can block the API.
